@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登入 — 毛食堂管理後台</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F8F6F3 0%, #EDE8E1 100%);
+    }
+    .login-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .login-logo {
+      height: 60px;
+      margin-bottom: 24px;
+    }
+    .login-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #2D2A26;
+      margin-bottom: 8px;
+    }
+    .login-subtitle {
+      font-size: 14px;
+      color: #6B6560;
+      margin-bottom: 32px;
+    }
+    .login-form {
+      text-align: left;
+    }
+    .login-field {
+      margin-bottom: 20px;
+    }
+    .login-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2D2A26;
+      margin-bottom: 8px;
+    }
+    .login-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #E8E4DF;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+    .login-input:focus {
+      outline: none;
+      border-color: #C9A962;
+      box-shadow: 0 0 0 4px rgba(201, 169, 98, 0.15);
+    }
+    .login-btn {
+      width: 100%;
+      padding: 16px;
+      background: #C9A962;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+    .login-btn:hover {
+      background: #B8944D;
+      transform: translateY(-1px);
+    }
+    .login-btn:disabled {
+      background: #CCC;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .login-error {
+      background: #FEE2E2;
+      color: #DC2626;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .login-error.show {
+      display: block;
+    }
+    .login-footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: #6B6560;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <img src="Asset/logo.png" alt="毛食堂 Logo" class="login-logo">
+      <h1 class="login-title">管理後台</h1>
+      <p class="login-subtitle">請輸入帳號密碼登入</p>
+      
+      <div class="login-error" id="loginError">帳號或密碼錯誤，請重試</div>
+      
+      <form class="login-form" id="loginForm">
+        <div class="login-field">
+          <label class="login-label" for="username">帳號</label>
+          <input type="text" id="username" class="login-input" placeholder="請輸入帳號" required autocomplete="username">
+        </div>
+        <div class="login-field">
+          <label class="login-label" for="password">密碼</label>
+          <input type="password" id="password" class="login-input" placeholder="請輸入密碼" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="login-btn" id="loginBtn">登入</button>
+      </form>
+      
+      <p class="login-footer">毛食堂 MAO SHOKUDO &copy; 2026</p>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
