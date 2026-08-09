@@ -1,0 +1,21 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # 每 6 天執行一次（免費方案 7 天不活動會暫停）
+    - cron: '0 0 */6 * *'
+  workflow_dispatch: # 允許手動觸發
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          echo "🔄 Pinging Supabase to keep it alive..."
+          curl -s "${{ secrets.SUPABASE_URL }}/rest/v1/trial_reservations?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -o /dev/null \
+            -w "HTTP Status: %{http_code}\n"
+          echo "✅ Supabase ping completed at $(date)"
