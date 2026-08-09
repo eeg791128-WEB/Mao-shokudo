@@ -2,7 +2,7 @@
    毛食堂 MAO SHOKUDO - Admin Script
    ======================================== */
 
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   /* ---------- DOM Elements ---------- */
@@ -374,5 +374,4 @@
   /* ---------- Start ---------- */
   console.log('Admin script loaded');
   init();
-
-})();
+});
