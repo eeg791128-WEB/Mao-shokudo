@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#F4EFE7">
+  <meta name="description" content="毛食堂 MAO SHOKUDO — 預約小份量餐食試吃，讓毛孩先體驗天然少添加的美味。">
+  <title>試吃預約 — 毛食堂 MAO SHOKUDO</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/trial.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="index.html" class="header__logo" aria-label="毛食堂首頁">
+        <img src="Asset/logo.png" alt="毛食堂 Logo" class="header__logo-img">
+      </a>
+      <nav class="header__nav" id="mainNav" aria-label="主要導覽">
+        <ul class="header__menu">
+          <li><a href="index.html#brand-story">品牌故事</a></li>
+          <li><a href="index.html#products">食堂菜單</a></li>
+          <li><a href="trial.html" class="active">試吃預約</a></li>
+          <li><a href="index.html#journal">毛孩知識</a></li>
+          <li><a href="index.html#community">顧客分享</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="index.html#cta" class="btn btn--primary header__cta">立即選購</a>
+      </div>
+      <button class="header__hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="trial-hero">
+    <div class="trial-hero__inner container">
+      <p class="trial-hero__tagline">Small Portion Trial</p>
+      <h1 class="trial-hero__title">小份量餐食試吃</h1>
+      <p class="trial-hero__desc">第一次嚐試毛食堂？我們準備了小份量試吃包，<br>讓毛孩先體驗天然少添加的美味。</p>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="trial-form-section">
+    <div class="trial-form-section__inner container">
+      
+      <!-- Left: Info -->
+      <div class="trial-info">
+        <div class="trial-info__card">
+          <h3 class="trial-info__title">試吃方案</h3>
+          <div class="trial-info__product">
+            <img src="Asset/chicken-meal.png" alt="山野雞肉餐" class="trial-info__img">
+            <div class="trial-info__detail">
+              <span class="trial-info__badge">本月主打</span>
+              <h4>山野雞肉餐 — 小份量試吃包</h4>
+              <p class="trial-info__weight">規格：100g / 單入</p>
+            </div>
+          </div>
+          <ul class="trial-info__features">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              天然山野雞肉，無人工添加
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              搭配南瓜、燕麥完整營養
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              適合全犬種、全齡段
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              免運費，限時免費體驗
+            </li>
+          </ul>
+        </div>
+
+        <div class="trial-info__note">
+          <h4>注意事項</h4>
+          <ul>
+            <li>每戶限領一次試吃包</li>
+            <li>試吃包為限量供應，送完為止</li>
+            <li>填寫表單後，我們將於 2 個工作天內與您聯繫確認</li>
+            <li>請確認聯絡資訊正確，以便順利寄送</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="trial-form-wrapper">
+        <form class="trial-form" id="trialForm" novalidate>
+          <h3 class="trial-form__title">預約試吃</h3>
+          <p class="trial-form__subtitle">填寫以下資料，免費獲取小份量試吃包</p>
+
+          <!-- Pet Info -->
+          <fieldset class="trial-form__group">
+            <legend class="trial-form__legend">毛孩資料</legend>
+            
+            <div class="trial-form__field">
+              <label class="trial-form__label" for="petName">毛孩名字 <span class="required">*</span></label>
+              <input type="text" id="petName" name="petName" class="trial-form__input" placeholder="例如：小白" required>
+              <span class="trial-form__error" id="petNameError"></span>
+            </div>
+
+            <div class="trial-form__row">
+              <div class="trial-form__field">
+                <label class="trial-form__label" for="petType">寵物類型 <span class="required">*</span></label>
+                <select id="petType" name="petType" class="trial-form__select" required>
+                  <option value="" disabled selected>請選擇</option>
+                  <option value="dog">犬</option>
+                  <option value="cat">貓</option>
+                  <option value="both">犬貓皆有</option>
+                </select>
+                <span class="trial-form__error" id="petTypeError"></span>
+              </div>
+              <div class="trial-form__field">
+                <label class="trial-form__label" for="petAge">年齡</label>
+                <select id="petAge" name="petAge" class="trial-form__select">
+                  <option value="" disabled selected>請選擇</option>
+                  <option value="puppy">幼年（0-1歲）</option>
+                  <option value="adult">成年（1-7歲）</option>
+                  <option value="senior">熟齡（7歲以上）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="trial-form__field">
+              <label class="trial-form__label" for="petWeight">體重（kg）</label>
+              <input type="number" id="petWeight" name="petWeight" class="trial-form__input" placeholder="例如：5" min="0.5" max="80" step="0.1">
+            </div>
+
+            <div class="trial-form__field">
+              <label class="trial-form__label">是否有過敏或特殊飲食需求？</label>
+              <div class="trial-form__radio-group">
+                <label class="trial-form__radio">
+                  <input type="radio" name="allergy" value="no" checked>
+                  <span class="trial-form__radio-mark"></span>
+                  無
+                </label>
+                <label class="trial-form__radio">
+                  <input type="radio" name="allergy" value="yes">
+                  <span class="trial-form__radio-mark"></span>
+                  有
+                </label>
+              </div>
+            </div>
+
+            <div class="trial-form__field" id="allergyDetailWrap" style="display:none;">
+              <label class="trial-form__label" for="allergyDetail">過敏或特殊需求說明</label>
+              <textarea id="allergyDetail" name="allergyDetail" class="trial-form__textarea" placeholder="請說明毛孩的過敏原或特殊飲食需求..." rows="3"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Owner Info -->
+          <fieldset class="trial-form__group">
+            <legend class="trial-form__legend">飼主資料</legend>
+
+            <div class="trial-form__row">
+              <div class="trial-form__field">
+                <label class="trial-form__label" for="ownerName">姓名 <span class="required">*</span></label>
+                <input type="text" id="ownerName" name="ownerName" class="trial-form__input" placeholder="您的全名" required>
+                <span class="trial-form__error" id="ownerNameError"></span>
+              </div>
+              <div class="trial-form__field">
+                <label class="trial-form__label" for="phone">手機號碼 <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" class="trial-form__input" placeholder="0912345678" required>
+                <span class="trial-form__error" id="phoneError"></span>
+              </div>
+            </div>
+
+            <div class="trial-form__field">
+              <label class="trial-form__label" for="email">電子信箱 <span class="required">*</span></label>
+              <input type="email" id="email" name="email" class="trial-form__input" placeholder="example@email.com" required>
+              <span class="trial-form__error" id="emailError"></span>
+            </div>
+
+            <div class="trial-form__field">
+              <label class="trial-form__label" for="address">寄送地址 <span class="required">*</span></label>
+              <input type="text" id="address" name="address" class="trial-form__input" placeholder="請輸入完整收件地址" required>
+              <span class="trial-form__error" id="addressError"></span>
+            </div>
+          </fieldset>
+
+          <!-- Preferred Flavor -->
+          <fieldset class="trial-form__group">
+            <legend class="trial-form__legend">選擇口味</legend>
+            <p class="trial-form__hint">可選擇一款想要試吃的口味（將依庫存安排）</p>
+            <div class="trial-form__flavors">
+              <label class="trial-form__flavor">
+                <input type="radio" name="flavor" value="chicken" checked>
+                <span class="trial-form__flavor-card">
+                  <img src="Asset/chicken-meal.png" alt="山野雞肉餐">
+                  <span class="trial-form__flavor-name">山野雞肉餐</span>
+                </span>
+              </label>
+              <label class="trial-form__flavor">
+                <input type="radio" name="flavor" value="salmon">
+                <span class="trial-form__flavor-card">
+                  <img src="Asset/salmon-meal.png" alt="海味鮭魚餐">
+                  <span class="trial-form__flavor-name">海味鮭魚餐</span>
+                </span>
+              </label>
+              <label class="trial-form__flavor">
+                <input type="radio" name="flavor" value="beef">
+                <span class="trial-form__flavor-card">
+                  <img src="Asset/beef-meal.png" alt="草飼牛肉餐">
+                  <span class="trial-form__flavor-name">草飼牛肉餐</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Agreement -->
+          <div class="trial-form__field trial-form__agree">
+            <label class="trial-form__checkbox">
+              <input type="checkbox" id="agree" name="agree" required>
+              <span class="trial-form__checkbox-mark"></span>
+              <span>我已閱讀並同意<a href="#" class="trial-form__link">隱私權政策</a>與<a href="#" class="trial-form__link">活動辦法</a></span>
+            </label>
+            <span class="trial-form__error" id="agreeError"></span>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn--primary btn--lg trial-form__submit">
+            <span class="trial-form__submit-text">免費預約試吃</span>
+            <span class="trial-form__submit-loading" style="display:none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-dasharray="30 60" /></svg>
+              送出中...
+            </span>
+          </button>
+        </form>
+
+        <!-- Success Message -->
+        <div class="trial-success" id="trialSuccess" style="display:none;">
+          <div class="trial-success__icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="16 8 10.5 14 8 11.5"/></svg>
+          </div>
+          <h2 class="trial-success__title">預約成功！</h2>
+          <p class="trial-success__desc">感謝您的預約，我們將於 <strong>2 個工作天</strong>內與您聯繫確認寄送資訊。</p>
+          <div class="trial-success__info">
+            <p>如有任何問題，歡迎聯繫我們：</p>
+            <a href="mailto:hello@maoshokudo.com" class="trial-success__link">hello@maoshokudo.com</a>
+          </div>
+          <a href="index.html" class="btn btn--primary trial-success__btn">返回首頁</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="Asset/logo.png" alt="毛食堂 Logo" class="footer__logo">
+          <p class="footer__slogan">陪牠，好好吃每一天。</p>
+        </div>
+        <div class="footer__links">
+          <div class="footer__column">
+            <h4>品牌</h4>
+            <ul>
+              <li><a href="index.html#brand-story">品牌故事</a></li>
+              <li><a href="index.html#ingredients">食材故事</a></li>
+              <li><a href="index.html#journal">毛孩知識</a></li>
+            </ul>
+          </div>
+          <div class="footer__column">
+            <h4>商品</h4>
+            <ul>
+              <li><a href="index.html#products">食堂主餐</a></li>
+              <li><a href="trial.html">試吃預約</a></li>
+              <li><a href="#">食堂禮盒</a></li>
+            </ul>
+          </div>
+          <div class="footer__column">
+            <h4>客服</h4>
+            <ul>
+              <li><a href="#">常見問題</a></li>
+              <li><a href="#">聯絡我們</a></li>
+              <li><a href="#">會員中心</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 毛食堂 MAO SHOKUDO. All rights reserved.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="LINE">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/trial.js"></script>
+</body>
+</html>
