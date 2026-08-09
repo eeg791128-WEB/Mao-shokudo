@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理後台 — 毛食堂 MAO SHOKUDO</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <div class="admin-header__brand">
+        <img src="Asset/logo.png" alt="毛食堂 Logo" class="admin-header__logo">
+        <span class="admin-header__title">管理後台</span>
+      </div>
+      <div class="admin-header__actions">
+        <a href="index.html" class="admin-header__link">返回前台</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <!-- Stats Cards -->
+    <section class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-card__icon stat-card__icon--total">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="stat-card__content">
+          <span class="stat-card__number" id="totalCount">0</span>
+          <span class="stat-card__label">總預約數</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__icon stat-card__icon--pending">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="stat-card__content">
+          <span class="stat-card__number" id="pendingCount">0</span>
+          <span class="stat-card__label">待處理</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__icon stat-card__icon--contacted">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="stat-card__content">
+          <span class="stat-card__number" id="contactedCount">0</span>
+          <span class="stat-card__label">已聯繫</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__icon stat-card__icon--shipped">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="stat-card__content">
+          <span class="stat-card__number" id="shippedCount">0</span>
+          <span class="stat-card__label">已寄送</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search -->
+    <section class="admin-toolbar">
+      <div class="admin-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="搜尋姓名、電話、Email..." class="admin-search__input">
+      </div>
+      <div class="admin-filter">
+        <select id="statusFilter" class="admin-filter__select">
+          <option value="all">全部狀態</option>
+          <option value="pending">待處理</option>
+          <option value="contacted">已聯繫</option>
+          <option value="shipped">已寄送</option>
+          <option value="completed">已完成</option>
+        </select>
+        <button class="admin-btn admin-btn--refresh" id="refreshBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          重新整理
+        </button>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="admin-table-wrapper">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>建立時間</th>
+            <th>毛孩名字</th>
+            <th>寵物類型</th>
+            <th>飼主</th>
+            <th>電話</th>
+            <th>Email</th>
+            <th>口味</th>
+            <th>狀態</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="reservationTableBody">
+          <tr class="admin-table__empty">
+            <td colspan="9">載入中...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="admin-modal" id="detailModal">
+    <div class="admin-modal__overlay"></div>
+    <div class="admin-modal__content">
+      <div class="admin-modal__header">
+        <h3 class="admin-modal__title">預約詳細資料</h3>
+        <button class="admin-modal__close" id="closeModal">&times;</button>
+      </div>
+      <div class="admin-modal__body" id="modalBody">
+        <!-- Dynamic content -->
+      </div>
+      <div class="admin-modal__footer">
+        <button class="admin-btn admin-btn--secondary" id="modalCloseBtn">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
