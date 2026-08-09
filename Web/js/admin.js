@@ -55,19 +55,30 @@
   async function fetchReservations() {
     showLoading(true);
     try {
-      var { data, error } = await supabaseClient
+      console.log('Fetching from Supabase...');
+      console.log('Supabase client:', typeof supabaseClient);
+      
+      var result = await supabaseClient
         .from('trial_reservations')
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      console.log('Result:', result);
 
-      allReservations = data || [];
+      if (result.error) {
+        console.error('Supabase error:', result.error);
+        throw result.error;
+      }
+
+      allReservations = result.data || [];
+      console.log('Data loaded:', allReservations.length, 'records');
+      
       updateStats();
       renderTable();
     } catch (err) {
       console.error('Fetch error:', err);
-      showToast('載入失敗：' + err.message, 'error');
+      showToast('載入失敗：' + (err.message || JSON.stringify(err)), 'error');
+      tableBody.innerHTML = '<tr class="admin-table__empty"><td colspan="9">載入失敗：' + (err.message || '未知錯誤') + '</td></tr>';
     } finally {
       showLoading(false);
     }
@@ -361,6 +372,7 @@
   }
 
   /* ---------- Start ---------- */
+  console.log('Admin script loaded');
   init();
 
 })();
